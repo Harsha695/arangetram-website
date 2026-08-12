@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const cinzel = '"Cinzel", "Times New Roman", serif';
 
-const MAPS_URL = "https://maps.app.goo.gl/JrDU1DrhSw3voW5Q6";
+const MAPS_URL = "https://maps.app.goo.gl/fcqMwBniM8Rn9kNg8";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },

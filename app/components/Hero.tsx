@@ -157,7 +157,7 @@ function ImageOrPlaceholder({
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#2B0A12] text-[#f5efe6]">
+    <section className="relative min-h-screen overflow-x-hidden bg-[#2B0A12] text-[#f5efe6]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16),rgba(43,10,18,0.9)_55%,rgba(43,10,18,1)_100%)]" />
 
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
@@ -221,9 +221,9 @@ export default function Hero() {
       <Lotus side="left" />
       <Lotus side="right" />
 
-      <div className="relative z-30 flex min-h-screen items-center justify-center px-6 py-16">
+      <div className="relative z-30 flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
         <motion.div
-          className="max-w-3xl text-center"
+          className="w-full max-w-3xl text-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: "easeOut" }}
@@ -238,22 +238,22 @@ export default function Hero() {
           </div>
 
           <h1
-  className="text-2xl md:text-5xl font-bold text-[#F7E7A5] text-center leading-tight drop-shadow-[0_0_20px_rgba(212,175,55,0.7)]"
+  className="text-xl font-bold leading-tight text-[#F7E7A5] drop-shadow-[0_0_20px_rgba(212,175,55,0.7)] sm:text-2xl md:text-5xl"
   style={{
     fontFamily: "Samarkan, serif",
   }}
 >
   NRITTYA VIHAR ACADEMY OF DANCE
 </h1>
-          <p className="mt-2 text-sm tracking-[0.18em] text-[#d8c8a0] md:text-base" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+          <p className="mt-2 text-xs tracking-[0.14em] text-[#d8c8a0] sm:text-sm sm:tracking-[0.18em] md:text-base" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
             Hosaroad, Bengaluru
           </p>
 
-          <p className="mt-8 text-lg tracking-[0.18em] text-[#d4af37] md:mt-10 md:text-xl" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+          <p className="mt-7 text-base tracking-[0.14em] text-[#d4af37] sm:text-lg sm:tracking-[0.18em] md:mt-10 md:text-xl" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
             Proudly Presents
           </p>
           <h1
-  className="mt-6 text-xl font-semibold uppercase tracking-[0.17em] text-[#f8f1e6] md:mt-8 md:text-3xl"
+  className="mt-5 text-lg font-semibold uppercase tracking-[0.1em] text-[#f8f1e6] sm:text-xl sm:tracking-[0.17em] md:mt-8 md:text-3xl"
   style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}
 >
   THE BHARATANATYAM ARANGETRAM
@@ -264,32 +264,32 @@ export default function Hero() {
             of
           </p>
 
-          <div className="mt-7 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="mx-auto flex w-max min-w-full flex-row items-start justify-center gap-5">
-              <div className="mx-auto flex w-[14rem] shrink-0 flex-col items-center">
+          <div className="mt-6 w-full">
+            <div className="mx-auto flex w-full min-w-0 flex-row items-start justify-center gap-2 sm:gap-4 md:gap-5">
+              <div className="flex w-[8.5rem] min-w-0 flex-col items-center sm:w-44 md:w-[14rem]">
                 <ImageOrPlaceholder
                   src="/images/harshawardini.jpg"
                   alt="Harshawardini P"
-                  sizeClass="h-32 w-32 md:h-40 md:w-40"
+                  sizeClass="h-28 w-28 sm:h-32 sm:w-32 md:h-40 md:w-40"
                   fallbackLabel="Harshawardini P"
                 />
-                <p className="mt-3 text-lg tracking-[0.15em] text-[#f5efe6] md:text-2xl" style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}>
+                <p className="mt-3 break-words text-sm tracking-[0.08em] text-[#f5efe6] sm:text-base sm:tracking-[0.12em] md:text-2xl md:tracking-[0.15em]" style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}>
                   HARSHAWARDINI 
                 </p>
               </div>
 
-              <p className="shrink-0 self-center pt-2 text-xl text-[#d4af37] md:pt-10 md:text-2xl" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+              <p className="shrink-0 self-center pt-1 text-lg text-[#d4af37] sm:text-xl md:pt-10 md:text-2xl" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
                 &amp;
               </p>
 
-              <div className="mx-auto flex w-[14rem] shrink-0 flex-col items-center">
+              <div className="flex w-[8.5rem] min-w-0 flex-col items-center sm:w-44 md:w-[14rem]">
                 <ImageOrPlaceholder
                   src="/images/rakshitha.jpg"
                   alt="Rakshitha"
-                  sizeClass="h-32 w-32 md:h-40 md:w-40"
+                  sizeClass="h-28 w-28 sm:h-32 sm:w-32 md:h-40 md:w-40"
                   fallbackLabel="Rakshitha"
                 />
-                <p className="mt-3 text-lg tracking-[0.15em] text-[#f5efe6] md:text-2xl" style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}>
+                <p className="mt-3 break-words text-sm tracking-[0.08em] text-[#f5efe6] sm:text-base sm:tracking-[0.12em] md:text-2xl md:tracking-[0.15em]" style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}>
                   RAKSHITHA
                 </p>
               </div>

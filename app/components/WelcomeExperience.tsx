@@ -20,7 +20,7 @@ type Phase =
 
 const noMessages = [
   "You can't miss all the dancing! 💃",
-  "Guru will be happy to see you there. 😊",
+  "We will be happy to see you there. 😊",
 ];
 
 const petals = Array.from({ length: 14 }, (_, index) => ({
@@ -48,7 +48,6 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
   const [phase, setPhase] = useState<Phase>("invitation");
   const [isNoModalOpen, setIsNoModalOpen] = useState(false);
   const [noMessage, setNoMessage] = useState(noMessages[0]);
-  const [ripple, setRipple] = useState(0);
   const [leftLampLit, setLeftLampLit] = useState(false);
   const [rightLampLit, setRightLampLit] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -57,7 +56,6 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
   const enterCelebration = useCallback(async () => {
     if (phase !== "invitation") return;
 
-    setRipple((value) => value + 1);
     setLeftLampLit(true);
     await wait(reduceMotion ? 60 : 420);
     setRightLampLit(true);
@@ -110,13 +108,27 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
         {[leftLampLit, rightLampLit].map((isLit, index) => (
           <div key={index} className="relative grid justify-items-center">
             <motion.div
-              className="absolute -top-7 h-11 w-6 rounded-full bg-[#ffd45f] blur-md"
-              animate={isLit && !reduceMotion ? { opacity: [0.55, 1, 0.65], scaleY: [0.82, 1.22, 0.9], x: [0, 2, -1] } : { opacity: isLit ? 0.8 : 0 }}
-              transition={{ duration: 0.72, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-10 h-14 w-10 rounded-full bg-[#ffcf58]/45 blur-lg"
+              animate={isLit && !reduceMotion ? { opacity: [0.42, 0.68, 0.48], scale: [0.9, 1.08, 0.94] } : { opacity: isLit ? 0.5 : 0 }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
             />
-            <div className="relative h-7 w-14 rounded-[50%] border border-[#f0c566] bg-[linear-gradient(#bd7721,#704011)] shadow-[0_5px_12px_rgba(0,0,0,.45)]" />
-            <div className="h-16 w-3 bg-gradient-to-r from-[#714011] via-[#e2a13c] to-[#6d3d11]" />
-            <div className="h-3 w-20 rounded-[50%] border border-[#e6b456] bg-[#8b5318]" />
+            <motion.div
+              className="absolute -top-8 h-10 w-5 rounded-[55%_45%_60%_40%] bg-gradient-to-t from-[#e99828] via-[#fff0a3] to-[#fffbe3] shadow-[0_0_12px_rgba(255,207,88,0.9)]"
+              animate={isLit && !reduceMotion ? { scaleY: [0.9, 1.06, 0.94], x: [0, 0.7, -0.4] } : { opacity: isLit ? 1 : 0, scaleY: 0.9 }}
+              transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div className="relative mt-2 h-6 w-20 rounded-[50%] border border-[#f1ca68]/90 bg-[radial-gradient(ellipse_at_center,#f7d16e_0%,#be7922_48%,#6d3912_100%)] shadow-[0_5px_12px_rgba(0,0,0,.45),inset_0_2px_3px_rgba(255,240,177,.65)]">
+              <div className="absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 rounded-full bg-[#5b2d0d]/85" />
+              <div className="absolute left-1/2 top-0 h-2 w-3 -translate-x-1/2 rounded-full bg-[#2f1508]" />
+            </div>
+            <div className="relative -mt-1 h-3 w-14 rounded-b-full border-x border-b border-[#e4ad42]/75 bg-gradient-to-b from-[#d99b31] to-[#865016]" />
+            <div className="relative -mt-1 h-20 w-5 rounded-full border-x border-[#f1ca68]/65 bg-gradient-to-r from-[#704015] via-[#e8b64c] to-[#774316] shadow-[inset_1px_0_2px_rgba(255,239,170,.55)]">
+              <div className="absolute left-1/2 top-5 h-3 w-8 -translate-x-1/2 rounded-full border border-[#eac15e]/70 bg-[#9a5c1c]" />
+              <div className="absolute left-1/2 top-12 h-2 w-7 -translate-x-1/2 rounded-full bg-[#f0c561]/70" />
+            </div>
+            <div className="relative -mt-1 h-4 w-12 rounded-[50%] border border-[#e8b44a]/80 bg-[radial-gradient(ellipse_at_center,#efc45d_0%,#a86620_58%,#6b3913_100%)]" />
+            <div className="relative -mt-1 h-5 w-24 rounded-[50%] border border-[#efc966]/85 bg-[radial-gradient(ellipse_at_center,#f3cf71_0%,#b87524_52%,#633311_100%)] shadow-[0_5px_10px_rgba(0,0,0,.4),inset_0_2px_3px_rgba(255,239,169,.5)]" />
+            <div className="relative -mt-1 h-3 w-28 rounded-[50%] border border-[#c98a2b]/80 bg-gradient-to-b from-[#c98a2b] to-[#6d3913]" />
           </div>
         ))}
       </div>
@@ -132,7 +144,7 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
       <motion.div
         aria-hidden="true"
         className="absolute left-1/2 top-1/2 grid h-[33rem] w-[33rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#eabf66]/20 opacity-50"
-        animate={reduceMotion ? undefined : { rotate: 360 }}
+        animate={phase === "invitation" || reduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
       >
         <div className="h-[25rem] w-[25rem] rounded-full border border-dashed border-[#f7d789]/35" />
@@ -158,13 +170,13 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
           <motion.div
             aria-hidden="true"
             className="absolute bottom-[16%] left-[13%] h-32 w-40 rounded-full bg-stone-200/10 blur-3xl"
-            animate={{ x: [0, 100, 35], opacity: [0.08, 0.25, 0.08], scale: [0.8, 1.2, 0.95] }}
+            animate={phase === "invitation" ? undefined : { x: [0, 100, 35], opacity: [0.08, 0.25, 0.08], scale: [0.8, 1.2, 0.95] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
             aria-hidden="true"
             className="absolute bottom-[23%] right-[12%] h-24 w-52 rounded-full bg-stone-200/10 blur-3xl"
-            animate={{ x: [0, -90, -30], y: [0, -45, -5], opacity: [0.05, 0.23, 0.05] }}
+            animate={phase === "invitation" ? undefined : { x: [0, -90, -30], y: [0, -45, -5], opacity: [0.05, 0.23, 0.05] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
           />
         </>
@@ -174,23 +186,22 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
         <motion.article
               key="invitation"
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={phase === "invitation" ? { opacity: 1, y: [0, -8, 0], scale: 1, scaleY: 1 } : phase === "rolling" ? { scaleY: 0.08, opacity: 0, y: -20 } : { opacity: 0, scale: 0.94, y: -30, scaleY: 0.08 }}
-              transition={phase === "invitation" ? { duration: reduceMotion ? 0 : 5, repeat: Infinity, ease: "easeInOut" } : { duration: reduceMotion ? 0.1 : 0.9, ease: "easeInOut" }}
+              animate={phase === "invitation" ? { opacity: 1, y: 0, scale: 1, scaleY: 1 } : phase === "rolling" ? { scaleY: 0.08, opacity: 0, y: -20 } : { opacity: 0, scale: 0.94, y: -30, scaleY: 0.08 }}
+              transition={phase === "invitation" ? { duration: reduceMotion ? 0 : 0.45, ease: "easeOut" } : { duration: reduceMotion ? 0.1 : 0.9, ease: "easeInOut" }}
               style={{ pointerEvents: phase === "invitation" ? "auto" : "none" }}
               className="relative w-full overflow-hidden rounded-[2px] border border-[#e6be67] bg-[linear-gradient(90deg,#b77924,#f8e4ac_7%,#fff4d4_50%,#efd08b_93%,#a96c1e)] px-7 py-9 text-center text-[#5c1820] shadow-[0_24px_90px_rgba(0,0,0,0.65),inset_0_0_35px_rgba(132,70,13,0.28)] sm:px-12 sm:py-11"
             >
               <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#8d4e18] to-[#e4b75e]" />
               <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-[#8d4e18] to-[#e4b75e]" />
               <div className="pointer-events-none absolute inset-3 border border-[#a66a23]/55" />
-              <motion.div className="absolute inset-y-0 -left-1/2 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" animate={reduceMotion ? undefined : { x: ["0%", "480%"] }} transition={{ duration: 4.5, repeat: Infinity, repeatDelay: 2 }} />
               <div className="relative">
                 <span className="text-3xl">🪔</span>
                 <p className="mt-4 font-serif text-xs font-bold tracking-[0.42em] text-[#8d571b]">WELCOME</p>
                 <p className="mt-5 font-serif text-lg italic sm:text-xl">You are cordially invited</p>
                 <p className="mt-3 font-serif text-sm uppercase tracking-[0.17em]">to witness the</p>
-                <h1 className="samarkan mt-3 text-3xl leading-tight text-[#711b25] sm:text-4xl">The Bharatanatyam<br />Arangetram</h1>
+                <h1 className="samarkan mt-3 text-3xl leading-tight text-[#711b25] sm:text-4xl"> Bharatanatyam<br />Arangetram</h1>
                 <p className="mt-5 font-serif text-sm uppercase tracking-[0.17em]">of</p>
-                <p className="mt-3 font-serif text-2xl font-semibold leading-snug sm:text-3xl">Kum.Harshawardini P<br /><span className="text-base text-[#a56b25]">&amp;</span><br />Kum.Rakshitha N</p>
+                <p className="mt-3 font-serif text-2xl font-semibold leading-snug sm:text-3xl"> Kum.Harshawardini P<br /><span className="text-base text-[#a56b25]">&amp;</span><br />Kum.Rakshitha N</p>
                 <div className="my-7 h-px bg-gradient-to-r from-transparent via-[#a66a23] to-transparent" />
                 <p className="mx-auto max-w-sm font-serif text-base leading-relaxed">Would you like to join us on this special occasion?</p>
                 <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -201,8 +212,7 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
                     whileTap={{ scale: 0.97 }}
                     className="relative isolate overflow-hidden rounded-full bg-[#9b641d] px-10 py-3 font-serif font-bold tracking-[0.24em] text-[#fff5d5] shadow-[0_0_24px_rgba(202,151,54,0.72)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]"
                   >
-                    <span key={ripple} className="pointer-events-none absolute inset-0 rounded-full bg-white/30 animate-ping" />
-                    <motion.span className="absolute inset-y-0 -left-1/2 w-1/3 bg-white/35" animate={reduceMotion ? undefined : { x: ["0%", "500%"] }} transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.5 }} />
+                    <motion.span className="absolute inset-y-0 -left-1/2 w-1/3 bg-white/35" animate={phase === "invitation" || reduceMotion ? undefined : { x: ["0%", "500%"] }} transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.5 }} />
                     <span className="relative">YES</span>
                   </motion.button>
                   <motion.button type="button" onClick={declineInvitation} whileHover={reduceMotion ? undefined : { y: -2, rotate: -1 }} whileTap={{ scale: 0.97 }} className="rounded-full border border-[#8b591d]/50 bg-white/20 px-10 py-3 font-serif font-semibold tracking-[0.2em] text-[#6c3718] backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]">NO</motion.button>
