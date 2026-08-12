@@ -291,52 +291,64 @@ export default function InvitationDetails() {
           </motion.p>
 
           <motion.h2
-            className="mt-6 text-center text-xl font-semibold uppercase tracking-[0.17em] text-[#f8f1e6] md:mt-8 md:text-3xl"
-            style={{ fontFamily: cinzel }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            custom={0.25}
-          >
-            THE BHARATHANATYAM ARANGETRAM
-          </motion.h2>
+  className="mt-6 text-center text-lg font-semibold uppercase tracking-[0.15em] text-[#f8f1e6] md:mt-8 md:text-2xl"
+  style={{ fontFamily: cinzel }}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+  custom={0.25}
+>
+  THE BHARATHANATYAM ARANGETRAM
+</motion.h2>
 
-          <motion.p
-            className="mt-7 text-center text-2xl uppercase tracking-[0.15em] text-[#f5efe6] md:text-4xl"
-            style={{ fontFamily: cinzel }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            custom={0.35}
-          >
-            Kum HARSHAWARDINI P
-          </motion.p>
+<motion.p
+  className="mt-7 text-center text-sm uppercase tracking-[0.2em] text-[#d4af37] md:text-lg"
+  style={{ fontFamily: cinzel }}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+  custom={0.3}
+>
+  OF
+</motion.p>
 
-          <motion.p
-            className="mt-3 text-center text-xl text-[#d4af37] md:text-2xl"
-            style={{ fontFamily: cormorant }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            custom={0.38}
-          >
-            &amp;
-          </motion.p>
+<motion.p
+  className="mt-2 text-center text-2xl uppercase tracking-[0.15em] text-[#f5efe6] md:text-4xl"
+  style={{ fontFamily: cinzel }}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+  custom={0.35}
+>
+  Kum HARSHAWARDINI P
+</motion.p>
 
-          <motion.p
-            className="mt-3 text-center text-2xl uppercase tracking-[0.15em] text-[#f5efe6] md:text-4xl"
-            style={{ fontFamily: cinzel }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            custom={0.4}
-          >
-           Kum RAKSHITHA N
-          </motion.p>
+<motion.p
+  className="mt-3 text-center text-xl text-[#d4af37] md:text-2xl"
+  style={{ fontFamily: cormorant }}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+  custom={0.38}
+>
+  &amp;
+</motion.p>
+
+<motion.p
+  className="mt-3 text-center text-2xl uppercase tracking-[0.15em] text-[#f5efe6] md:text-4xl"
+  style={{ fontFamily: cinzel }}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeUp}
+  custom={0.4}
+>
+  Kum RAKSHITHA N
+</motion.p>
 
           <motion.div
             className="relative mx-auto mt-7 w-52 overflow-hidden rounded-2xl border border-[#d4af37]/70 bg-[#2b0a12]/70 p-1 shadow-[0_0_25px_rgba(212,175,55,0.28)] md:mt-9 md:w-64 md:rounded-3xl"
