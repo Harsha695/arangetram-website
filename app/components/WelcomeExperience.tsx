@@ -87,7 +87,7 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
   return (
     <section
       aria-label="Arangetram welcome invitation"
-      className="relative isolate min-h-svh overflow-hidden bg-[#26080d] px-4 py-7 text-[#fff3d3] sm:px-8"
+      className="relative isolate min-h-svh overflow-x-hidden bg-[#26080d] px-3 py-4 text-[#fff3d3] sm:px-8 sm:py-7"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_26%,rgba(249,194,83,0.26),transparent_26%),radial-gradient(circle_at_20%_80%,rgba(153,32,52,0.45),transparent_40%),linear-gradient(135deg,#160407,#4a1019_52%,#210509)]" />
       <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,225,148,0.42)_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -98,13 +98,13 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
       <button
         type="button"
         onClick={() => setIsMuted((muted) => !muted)}
-        className="absolute right-4 top-4 z-40 rounded-full border border-[#eac36d]/55 bg-[#350b12]/70 px-3 py-2 text-xs font-serif tracking-[0.12em] text-[#ffeab5] backdrop-blur transition hover:bg-[#6f211f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6d77e]"
+        className="absolute right-3 top-3 z-40 rounded-full border border-[#eac36d]/55 bg-[#350b12]/70 px-2.5 py-1.5 text-[0.65rem] font-serif tracking-[0.08em] text-[#ffeab5] backdrop-blur transition hover:bg-[#6f211f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6d77e] sm:right-4 sm:top-4 sm:px-3 sm:py-2 sm:text-xs sm:tracking-[0.12em]"
         aria-label={isMuted ? "Unmute temple bell" : "Mute temple bell"}
       >
         {isMuted ? "Bell muted" : "Bell on"}
       </button>
 
-      <div className="pointer-events-none absolute inset-x-3 bottom-[8vh] z-10 flex justify-between sm:inset-x-[10%]" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-x-2 bottom-[3vh] z-10 flex scale-75 justify-between origin-bottom sm:inset-x-[10%] sm:bottom-[8vh] sm:scale-100" aria-hidden="true">
         {[leftLampLit, rightLampLit].map((isLit, index) => (
           <div key={index} className="relative grid justify-items-center">
             <motion.div
@@ -143,7 +143,7 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
 
       <motion.div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 grid h-[33rem] w-[33rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#eabf66]/20 opacity-50"
+        className="absolute left-1/2 top-1/2 grid h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#eabf66]/20 opacity-50 sm:h-[33rem] sm:w-[33rem]"
         animate={phase === "invitation" || reduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
       >
@@ -182,40 +182,40 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
         </>
       )}
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-xl items-center justify-center">
+      <div className="relative mx-auto flex min-h-[calc(100svh-2rem)] w-full max-w-xl items-center justify-center pb-28 pt-12 sm:min-h-[calc(100svh-3.5rem)] sm:pb-0 sm:pt-0">
         <motion.article
               key="invitation"
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={phase === "invitation" ? { opacity: 1, y: 0, scale: 1, scaleY: 1 } : phase === "rolling" ? { scaleY: 0.08, opacity: 0, y: -20 } : { opacity: 0, scale: 0.94, y: -30, scaleY: 0.08 }}
               transition={phase === "invitation" ? { duration: reduceMotion ? 0 : 0.45, ease: "easeOut" } : { duration: reduceMotion ? 0.1 : 0.9, ease: "easeInOut" }}
               style={{ pointerEvents: phase === "invitation" ? "auto" : "none" }}
-              className="relative w-full overflow-hidden rounded-[2px] border border-[#e6be67] bg-[linear-gradient(90deg,#b77924,#f8e4ac_7%,#fff4d4_50%,#efd08b_93%,#a96c1e)] px-7 py-9 text-center text-[#5c1820] shadow-[0_24px_90px_rgba(0,0,0,0.65),inset_0_0_35px_rgba(132,70,13,0.28)] sm:px-12 sm:py-11"
+              className="relative w-[calc(100vw-24px)] max-w-xl overflow-hidden rounded-[2px] border border-[#e6be67] bg-[linear-gradient(90deg,#b77924,#f8e4ac_7%,#fff4d4_50%,#efd08b_93%,#a96c1e)] px-4 py-5 text-center text-[#5c1820] shadow-[0_24px_90px_rgba(0,0,0,0.65),inset_0_0_35px_rgba(132,70,13,0.28)] min-[400px]:px-5 min-[400px]:py-6 sm:w-full sm:px-12 sm:py-11"
             >
               <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#8d4e18] to-[#e4b75e]" />
               <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-[#8d4e18] to-[#e4b75e]" />
               <div className="pointer-events-none absolute inset-3 border border-[#a66a23]/55" />
               <div className="relative">
                 <span className="text-3xl">🪔</span>
-                <p className="mt-4 font-serif text-xs font-bold tracking-[0.42em] text-[#8d571b]">WELCOME</p>
-                <p className="mt-5 font-serif text-lg italic sm:text-xl">You are cordially invited</p>
-                <p className="mt-3 font-serif text-sm uppercase tracking-[0.17em]">to witness </p>
-                <h1 className="samarkan mt-3 text-3xl leading-tight text-[#711b25] sm:text-4xl"> The Bharathanatyam Arangetram</h1>
-                <p className="mt-5 font-serif text-sm uppercase tracking-[0.17em]">of</p>
-                <p className="mt-3 font-serif text-2xl font-semibold leading-snug sm:text-3xl"> Kum.Harshawardini P<br /><span className="text-base text-[#a56b25]">&amp;</span><br />Kum.Rakshitha N</p>
-                <div className="my-7 h-px bg-gradient-to-r from-transparent via-[#a66a23] to-transparent" />
-                <p className="mx-auto max-w-sm font-serif text-base leading-relaxed">Would you like to join us on this special occasion?</p>
-                <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                <p className="mt-2 font-serif text-[0.65rem] font-bold tracking-[0.28em] text-[#8d571b] min-[400px]:tracking-[0.35em] sm:mt-4 sm:text-xs sm:tracking-[0.42em]">WELCOME</p>
+                <p className="mt-3 font-serif text-base italic min-[400px]:text-lg sm:mt-5 sm:text-xl">You are cordially invited</p>
+                <p className="mt-2 font-serif text-xs uppercase tracking-[0.12em] min-[400px]:text-sm sm:mt-3 sm:tracking-[0.17em]">to witness </p>
+                <h1 className="samarkan mt-2 text-2xl leading-tight text-[#711b25] min-[400px]:text-3xl sm:mt-3 sm:text-4xl"> The Bharathanatyam Arangetram</h1>
+                <p className="mt-3 font-serif text-xs uppercase tracking-[0.12em] min-[400px]:text-sm sm:mt-5 sm:tracking-[0.17em]">of</p>
+                <p className="mt-2 font-serif text-xl font-semibold leading-snug min-[400px]:text-2xl sm:mt-3 sm:text-3xl"> Kum.Harshawardini P<br /><span className="text-sm text-[#a56b25] sm:text-base">&amp;</span><br />Kum.Rakshitha N</p>
+                <div className="my-4 h-px bg-gradient-to-r from-transparent via-[#a66a23] to-transparent sm:my-7" />
+                <p className="mx-auto max-w-sm font-serif text-sm leading-relaxed min-[400px]:text-base">Would you like to join us on this special occasion?</p>
+                <div className="mt-5 flex flex-col justify-center gap-2.5 sm:mt-7 sm:gap-3 sm:flex-row">
                   <motion.button
                     type="button"
                     onClick={enterCelebration}
                     whileHover={reduceMotion ? undefined : { y: -4, scale: 1.025 }}
                     whileTap={{ scale: 0.97 }}
-                    className="relative isolate overflow-hidden rounded-full bg-[#9b641d] px-10 py-3 font-serif font-bold tracking-[0.24em] text-[#fff5d5] shadow-[0_0_24px_rgba(202,151,54,0.72)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]"
+                    className="relative isolate min-h-11 overflow-hidden rounded-full bg-[#9b641d] px-10 py-3 font-serif font-bold tracking-[0.24em] text-[#fff5d5] shadow-[0_0_24px_rgba(202,151,54,0.72)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]"
                   >
                     <motion.span className="absolute inset-y-0 -left-1/2 w-1/3 bg-white/35" animate={phase === "invitation" || reduceMotion ? undefined : { x: ["0%", "500%"] }} transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.5 }} />
                     <span className="relative">YES</span>
                   </motion.button>
-                  <motion.button type="button" onClick={declineInvitation} whileHover={reduceMotion ? undefined : { y: -2, rotate: -1 }} whileTap={{ scale: 0.97 }} className="rounded-full border border-[#8b591d]/50 bg-white/20 px-10 py-3 font-serif font-semibold tracking-[0.2em] text-[#6c3718] backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]">NO</motion.button>
+                  <motion.button type="button" onClick={declineInvitation} whileHover={reduceMotion ? undefined : { y: -2, rotate: -1 }} whileTap={{ scale: 0.97 }} className="min-h-11 rounded-full border border-[#8b591d]/50 bg-white/20 px-10 py-3 font-serif font-semibold tracking-[0.2em] text-[#6c3718] backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b3112]">NO</motion.button>
                 </div>
               </div>
             </motion.article>

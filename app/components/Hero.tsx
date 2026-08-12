@@ -256,7 +256,7 @@ export default function Hero() {
   className="mt-5 text-lg font-semibold uppercase tracking-[0.1em] text-[#f8f1e6] sm:text-xl sm:tracking-[0.17em] md:mt-8 md:text-3xl"
   style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}
 >
-  THE BHARATANATYAM ARANGETRAM
+  THE BHARATHANATYAM ARANGETRAM
 </h1>
 
           
