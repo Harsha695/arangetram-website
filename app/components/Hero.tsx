@@ -274,7 +274,7 @@ export default function Hero() {
                   fallbackLabel="Harshawardini P"
                 />
                 <p className="mt-3 text-lg tracking-[0.15em] text-[#f5efe6] md:text-2xl" style={{ fontFamily: '"Cinzel", "Times New Roman", serif' }}>
-                  HARSHAWARDINI P
+                  HARSHAWARDINI 
                 </p>
               </div>
 
