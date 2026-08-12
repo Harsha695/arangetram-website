@@ -198,8 +198,8 @@ export default function WelcomeExperience({ onEnter }: WelcomeExperienceProps) {
                 <span className="text-3xl">🪔</span>
                 <p className="mt-4 font-serif text-xs font-bold tracking-[0.42em] text-[#8d571b]">WELCOME</p>
                 <p className="mt-5 font-serif text-lg italic sm:text-xl">You are cordially invited</p>
-                <p className="mt-3 font-serif text-sm uppercase tracking-[0.17em]">to witness the</p>
-                <h1 className="samarkan mt-3 text-3xl leading-tight text-[#711b25] sm:text-4xl"> Bharatanatyam<br />Arangetram</h1>
+                <p className="mt-3 font-serif text-sm uppercase tracking-[0.17em]">to witness </p>
+                <h1 className="samarkan mt-3 text-3xl leading-tight text-[#711b25] sm:text-4xl"> The Bharatanatyam Arangetram</h1>
                 <p className="mt-5 font-serif text-sm uppercase tracking-[0.17em]">of</p>
                 <p className="mt-3 font-serif text-2xl font-semibold leading-snug sm:text-3xl"> Kum.Harshawardini P<br /><span className="text-base text-[#a56b25]">&amp;</span><br />Kum.Rakshitha N</p>
                 <div className="my-7 h-px bg-gradient-to-r from-transparent via-[#a66a23] to-transparent" />

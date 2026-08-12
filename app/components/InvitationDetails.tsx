@@ -25,7 +25,7 @@ const cards = [
   {
     icon: "🕘",
     label: "TIME",
-    primary: "5:00 PM onwards",
+    primary: "3:30 PM onwards",
     secondary: null,
   },
   {
