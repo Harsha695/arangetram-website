@@ -1,8 +1,10 @@
 "use client";
 
+"use client";
+
 import { useState } from "react";
 
-import WelcomeExperience from "./components/WelcomeExperience";
+import OpeningInvitation from "./components/OpeningInvitation";
 import Hero from "./components/Hero";
 import InvitationDetails from "./components/InvitationDetails";
 import FinaleSection from "./components/FinaleSection";
@@ -13,7 +15,7 @@ export default function Home() {
   return (
     <>
       {!entered ? (
-        <WelcomeExperience onEnter={() => setEntered(true)} />
+        <OpeningInvitation onEnter={() => setEntered(true)} />
       ) : (
         <main className="overflow-x-hidden">
           <Hero />
