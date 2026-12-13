@@ -1,50 +1,71 @@
-# Arangetram Website
+# Arangetram Website 💃
 
-A modern and elegant website created for an Arangetram performance. The website provides information about the performer, event details, gallery, program schedule, and other important details related to the performance.
+A website created for a Bharatanatyam Arangetram to bring all the important event details together in one place.
 
-## Features
+The idea behind this project was to create a simple yet elegant digital invitation where visitors can learn about the performer, explore the event details, view photographs, and check the programme schedule.
 
-* Elegant Arangetram-themed design
-* Performer introduction
-* Event and venue details
-* Program information
-* Photo gallery
-* Responsive design for mobile, tablet, and desktop
-* Smooth and user-friendly navigation
+## 🌐 Live Website
 
-## Tech Stack
+Check out the website here:  
+[Arangetram Website](https://arangetram-website-qqy6.vercel.app/)
 
-* **Next.js**
-* **React**
-* **TypeScript**
-* **CSS / Tailwind CSS**
-* **Vercel** for deployment
+## ✨ Features
 
-## Getting Started
+- A traditional and elegant design inspired by Bharatanatyam.
+- Introduction to the performer.
+- Event details and venue information.
+- Programme schedule.
+- Photo gallery to capture special moments.
+- Responsive layout that works on mobile, tablet, and desktop.
+- Easy navigation and a smooth browsing experience.
 
-First, install the required dependencies:
+## 💻 Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- CSS / Tailwind CSS
+- Vercel (Deployment)
+
+## ⚙️ Run the Project Locally
+
+Want to explore or make changes to the project? Follow these steps.
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**2. Open the project folder**
+
+```bash
+cd arangetram-website
+```
+
+**3. Install the dependencies**
 
 ```bash
 npm install
 ```
 
-Then start the development server:
+**4. Start the development server**
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser to view the website.
+Now open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
 
-You can start editing the website by modifying:
+To make changes to the homepage, open:
 
 ```text
 app/page.tsx
 ```
 
-The page will automatically update when you make changes.
+The changes will automatically appear when you save the file.
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 arangetram-website/
@@ -59,14 +80,14 @@ arangetram-website/
 └── README.md
 ```
 
-## Deployment
+## 🚀 Deployment
 
-The website can be deployed easily using Vercel.
+The website is deployed on **Vercel** and is publicly accessible through the live link shared above.
 
-After connecting the GitHub repository to Vercel, the project can be automatically built and deployed.
+## 💫 About the Project
 
-## Project
+This project was a way to bring together my interest in web development and Bharatanatyam. It was created to make the Arangetram invitation and event information easily accessible while giving the occasion a personal and elegant digital touch.
 
-**Arangetram Website**
+---
 
-Designed and developed as a digital platform to present the Arangetram event and its details in an elegant and accessible format.
+*Made with ❤️, inspired by the art of Bharatanatyam.*
